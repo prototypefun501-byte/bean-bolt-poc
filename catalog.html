@@ -6,7 +6,7 @@
 <title>Catalog — Bean & Bolt</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,350;12..96,500&family=EB+Garamond:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -27,7 +27,7 @@
     <div id="bags-container" class="loading">Loading coffees&hellip;</div>
 
     <h3 class="subhead">Full catalog</h3>
-    <div id="catalog-container" class="loading">Loading catalog&hellip;</div>
+    <div id="info-container" class="loading">Loading catalog&hellip;</div>
   </section>
 </main>
 
@@ -75,53 +75,44 @@
     container.appendChild(grid);
   }
 
-  function renderTable(items) {
-    const container = document.getElementById('catalog-container');
-    const table = document.createElement('table');
-    table.innerHTML = `
-      <thead>
-        <tr>
-          <th>SKU</th>
-          <th>Name</th>
-          <th>Roast</th>
-          <th>Bag size</th>
-          <th class="price">Price (ILS)</th>
-        </tr>
-      </thead>
-      <tbody></tbody>
-    `;
-    const tbody = table.querySelector('tbody');
+  function renderInfoGrid(items) {
+    const container = document.getElementById('info-container');
+    const grid = document.createElement('div');
+    grid.className = 'info-grid';
+
     items.forEach(item => {
-      const row = document.createElement('tr');
-      row.innerHTML = `
-        <td>${escapeHtml(item.sku)}</td>
-        <td>${escapeHtml(item.name)}</td>
-        <td>${escapeHtml(item.roast)}</td>
-        <td>${escapeHtml(item.bag)}</td>
-        <td class="price">${escapeHtml(String(item.price))}</td>
+      const block = document.createElement('div');
+      block.className = 'info-item';
+      block.innerHTML = `
+        <div class="info-label">SKU</div>
+        <div class="info-sku">${escapeHtml(item.sku)}</div>
+        <div class="info-name">${escapeHtml(item.name)}</div>
+        <div class="info-roast">${escapeHtml(item.roast)} roast</div>
+        <div class="info-weight">${escapeHtml(item.bag)}</div>
+        <div class="info-price">${escapeHtml(String(item.price))} ILS</div>
       `;
-      tbody.appendChild(row);
+      grid.appendChild(block);
     });
 
     container.innerHTML = '';
-    container.appendChild(table);
+    container.appendChild(grid);
   }
 
   async function loadCatalog() {
     const bagsContainer = document.getElementById('bags-container');
-    const tableContainer = document.getElementById('catalog-container');
+    const infoContainer = document.getElementById('info-container');
     try {
       const res = await fetch('catalog.json');
       if (!res.ok) throw new Error('HTTP ' + res.status);
       const items = await res.json();
       renderBags(items);
-      renderTable(items);
+      renderInfoGrid(items);
     } catch (err) {
       const msg = 'Could not load catalog.json (' + err.message + ')';
       bagsContainer.textContent = msg;
       bagsContainer.className = 'error';
-      tableContainer.textContent = msg;
-      tableContainer.className = 'error';
+      infoContainer.textContent = msg;
+      infoContainer.className = 'error';
     }
   }
 

@@ -1,168 +1,143 @@
 :root {
   color-scheme: light;
-  --bg: #f3ede2;
-  --panel: #fffdf9;
-  --ink: #201c18;
-  --muted: #776e60;
-  --border: #ddd3c2;
-  --accent: #2a2621;
-  --hero-bg: #110d09;
-  --hero-ink: #f6efe2;
+  --bg: #f6f2e8;
+  --panel: #fffdf8;
+  --ink: #15110d;
+  --muted: #6e665a;
+  --border: #ddd4c2;
+  --accent: #15110d;
 }
 * { box-sizing: border-box; }
 body {
   margin: 0;
   background: var(--bg);
   color: var(--ink);
-  font-family: "EB Garamond", Georgia, "Times New Roman", serif;
-  font-size: 1.05rem;
+  font-family: "Space Grotesk", "Helvetica Neue", Arial, sans-serif;
+  font-size: 1.02rem;
+}
+
+/* ---- display type (brand) ---- */
+.display {
+  font-family: "Anton", "Space Grotesk", sans-serif;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
 }
 
 /* ---- full hero (index / order page) ---- */
 .hero {
-  background: var(--hero-bg);
-  color: var(--hero-ink);
+  background: var(--bg);
+  color: var(--ink);
   position: relative;
-  overflow: hidden;
-  min-height: 70vh;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  padding: 2.2rem 3rem 3rem;
-}
-.hero::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background:
-    radial-gradient(420px 320px at 18% 18%, rgba(237,180,110,0.16), transparent 70%),
-    radial-gradient(360px 300px at 78% 12%, rgba(237,180,110,0.10), transparent 70%),
-    radial-gradient(500px 420px at 85% 75%, rgba(120,90,60,0.14), transparent 70%),
-    linear-gradient(180deg, #171310 0%, #110d09 55%, #0b0907 100%);
-  pointer-events: none;
-}
-.hero::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background:
-    repeating-linear-gradient(100deg, rgba(255,255,255,0.025) 0px, rgba(255,255,255,0.025) 1px, transparent 1px, transparent 110px),
-    repeating-linear-gradient(8deg, rgba(255,255,255,0.02) 0px, rgba(255,255,255,0.02) 1px, transparent 1px, transparent 140px);
-  pointer-events: none;
+  padding: 3rem 3rem 2.5rem;
+  border-bottom: 3px solid var(--ink);
 }
 .wordmark {
-  position: relative;
-  font-family: "Bricolage Grotesque", "EB Garamond", serif;
-  font-weight: 500;
-  font-size: clamp(3rem, 10vw, 6.5rem);
-  letter-spacing: -0.01em;
-  margin: 0;
+  font-family: "Anton", sans-serif;
+  font-weight: 400;
+  text-transform: uppercase;
+  font-size: clamp(2.6rem, 8vw, 5rem);
+  letter-spacing: 0.01em;
+  margin: 1.5rem 0 0;
   line-height: 0.95;
 }
 .wordmark .amp {
+  font-family: "Space Grotesk", sans-serif;
   font-style: italic;
-  font-weight: 350;
-  opacity: 0.85;
-  padding: 0 0.07em;
+  font-weight: 400;
+  text-transform: none;
+  opacity: 0.6;
+  padding: 0 0.1em;
 }
 .hero-caption {
-  position: relative;
   margin: 0.9rem 0 0;
   font-size: 0.78rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  opacity: 0.6;
+  color: var(--muted);
 }
 
 /* ---- compact header (catalog / samples pages) ---- */
 .header-bar {
-  background: var(--hero-bg);
-  color: var(--hero-ink);
-  position: relative;
-  overflow: hidden;
+  background: var(--bg);
+  color: var(--ink);
   padding: 1.6rem 3rem;
   display: flex;
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 1.5rem;
-}
-.header-bar::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background:
-    radial-gradient(360px 240px at 85% 0%, rgba(237,180,110,0.12), transparent 70%),
-    linear-gradient(180deg, #171310 0%, #110d09 100%);
-  pointer-events: none;
+  border-bottom: 3px solid var(--ink);
 }
 .header-bar .wordmark-small {
-  position: relative;
-  font-family: "Bricolage Grotesque", "EB Garamond", serif;
-  font-weight: 500;
-  font-size: 1.7rem;
+  font-family: "Anton", sans-serif;
+  font-weight: 400;
+  text-transform: uppercase;
+  font-size: 1.6rem;
   margin: 0;
   text-decoration: none;
-  color: var(--hero-ink);
+  color: var(--ink);
 }
 .header-bar .wordmark-small .amp {
+  font-family: "Space Grotesk", sans-serif;
   font-style: italic;
-  font-weight: 350;
-  opacity: 0.85;
+  font-weight: 400;
+  text-transform: none;
+  opacity: 0.6;
   padding: 0 0.05em;
 }
 
 /* ---- nav (shared) ---- */
 .site-nav {
-  position: relative;
   display: flex;
   align-items: center;
   justify-content: flex-end;
-  gap: 2rem;
+  gap: 1rem;
+  flex-wrap: wrap;
 }
 .site-nav a {
-  color: var(--hero-ink);
+  color: var(--ink);
   text-decoration: none;
-  font-family: "EB Garamond", serif;
-  font-size: 0.85rem;
+  font-family: "Space Grotesk", sans-serif;
+  font-weight: 500;
+  font-size: 0.78rem;
   letter-spacing: 0.08em;
-  opacity: 0.85;
-  border-bottom: 1px solid transparent;
-  padding-bottom: 0.2rem;
-  transition: opacity 0.15s ease, border-color 0.15s ease;
+  text-transform: uppercase;
+  padding: 0.6rem 1.1rem;
+  border: 1px solid var(--ink);
+  border-radius: 999px;
+  transition: background 0.15s ease, color 0.15s ease;
 }
 .site-nav a:hover,
 .site-nav a[aria-current="page"] {
-  opacity: 1;
-  border-color: rgba(246,239,226,0.5);
+  background: var(--ink);
+  color: var(--bg);
 }
-.site-nav .pill {
-  border: 1px solid rgba(246,239,226,0.5);
-  border-radius: 999px;
-  padding: 0.55rem 1.3rem;
-  opacity: 1;
+.site-nav a.pill {
+  background: var(--ink);
+  color: var(--bg);
 }
-.site-nav .pill:hover {
-  background: rgba(246,239,226,0.08);
+.site-nav a.pill:hover {
+  background: #000;
 }
 .site-nav .burger {
   width: 22px;
   height: 14px;
   position: relative;
-  opacity: 0.8;
+  margin-left: 0.4rem;
 }
 .site-nav .burger span {
   position: absolute;
   left: 0; right: 0;
-  height: 1px;
-  background: var(--hero-ink);
+  height: 2px;
+  background: var(--ink);
 }
 .site-nav .burger span:nth-child(1) { top: 0; }
 .site-nav .burger span:nth-child(2) { top: 6px; }
 .site-nav .burger span:nth-child(3) { top: 12px; }
 
 main {
-  max-width: 1040px;
+  max-width: 1080px;
   margin: 0 auto;
   padding: 3.5rem 2rem 4rem;
 }
@@ -176,10 +151,11 @@ section {
 
 h2 {
   margin: 0 0 1.5rem;
-  font-family: "Bricolage Grotesque", serif;
-  font-weight: 500;
-  font-size: 1.7rem;
-  letter-spacing: 0.005em;
+  font-family: "Anton", sans-serif;
+  font-weight: 400;
+  text-transform: uppercase;
+  font-size: 1.8rem;
+  letter-spacing: 0.01em;
   position: relative;
   padding-bottom: 0.9rem;
 }
@@ -189,24 +165,24 @@ h2::after {
   left: 0;
   bottom: 0;
   width: 48px;
-  height: 1px;
+  height: 3px;
   background: var(--accent);
-  opacity: 0.6;
 }
 h3.subhead {
-  font-family: "EB Garamond", serif;
-  font-style: italic;
+  font-family: "Space Grotesk", sans-serif;
   font-weight: 500;
-  font-size: 1.05rem;
+  font-size: 0.85rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
   color: var(--muted);
-  margin: 2.75rem 0 1.25rem;
+  margin: 2.75rem 0 1.5rem;
 }
 
 /* ---- coffee bags ---- */
 .bag-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-  gap: 1.6rem;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 1.5rem;
 }
 .bag-card {
   position: relative;
@@ -219,7 +195,7 @@ h3.subhead {
   align-items: center;
   justify-content: space-between;
   text-align: center;
-  box-shadow: 0 16px 32px rgba(17,13,9,0.22), inset 0 0 0 1px rgba(255,255,255,0.07);
+  box-shadow: 0 16px 32px rgba(21,17,13,0.18), inset 0 0 0 1px rgba(255,255,255,0.07);
 }
 .bag-card::before {
   content: "";
@@ -238,38 +214,88 @@ h3.subhead {
   display: flex;
   align-items: center;
   justify-content: center;
-  font-family: "Bricolage Grotesque", serif;
-  font-size: 0.62rem;
+  font-family: "Space Grotesk", sans-serif;
+  font-weight: 700;
+  font-size: 0.6rem;
   letter-spacing: 0.02em;
-  opacity: 0.85;
+  opacity: 0.9;
   margin-top: 0.6rem;
 }
 .bag-name {
-  font-family: "Bricolage Grotesque", serif;
-  font-weight: 500;
-  font-size: 1.05rem;
-  line-height: 1.2;
+  font-family: "Space Grotesk", sans-serif;
+  font-weight: 700;
+  font-size: 1rem;
+  line-height: 1.25;
   margin: 0.4rem 0 0.3rem;
 }
 .bag-sub {
-  font-size: 0.72rem;
+  font-size: 0.68rem;
   letter-spacing: 0.09em;
   text-transform: uppercase;
-  opacity: 0.75;
+  opacity: 0.8;
+  font-style: italic;
 }
 .bag-weight {
   font-size: 0.72rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  opacity: 0.8;
+  font-weight: 500;
+  opacity: 0.85;
   border-top: 1px solid rgba(255,255,255,0.22);
   padding-top: 0.6rem;
   width: 100%;
 }
 .bag-roast-light   { background: linear-gradient(165deg, #44617a 0%, #2d4357 100%); color: #f3ede2; }
-.bag-roast-medium  { background: linear-gradient(165deg, #e6dac1 0%, #d0bf9e 100%); color: #2a2621; }
+.bag-roast-medium  { background: linear-gradient(165deg, #e6dac1 0%, #d0bf9e 100%); color: #15110d; }
 .bag-roast-medium-dark { background: linear-gradient(165deg, #8f4e35 0%, #6c3625 100%); color: #f6efe2; }
 .bag-roast-dark    { background: linear-gradient(165deg, #30221a 0%, #1b130d 100%); color: #f3ede2; }
+
+/* ---- per-item catalog info blocks (mirrors bag-grid columns) ---- */
+.info-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 1.5rem;
+}
+.info-item {
+  text-align: center;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+}
+.info-label {
+  font-size: 0.65rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 0.25rem;
+}
+.info-sku {
+  font-family: "Space Grotesk", sans-serif;
+  font-weight: 500;
+  font-size: 0.85rem;
+  margin-bottom: 0.7rem;
+}
+.info-name {
+  font-family: "Space Grotesk", sans-serif;
+  font-weight: 700;
+  font-size: 1rem;
+  margin-bottom: 0.3rem;
+}
+.info-roast {
+  font-size: 0.68rem;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 0.6rem;
+}
+.info-weight {
+  font-size: 0.85rem;
+  margin-bottom: 0.4rem;
+}
+.info-price {
+  font-family: "Space Grotesk", sans-serif;
+  font-weight: 700;
+  font-size: 0.95rem;
+}
 
 table {
   width: 100%;
@@ -279,18 +305,18 @@ th, td {
   text-align: left;
   padding: 0.7rem 0.75rem;
   border-bottom: 1px solid var(--border);
-  font-size: 0.98rem;
+  font-size: 0.95rem;
 }
 th {
   color: var(--muted);
   font-weight: 500;
   text-transform: uppercase;
-  font-size: 0.72rem;
+  font-size: 0.68rem;
   letter-spacing: 0.1em;
-  font-family: "EB Garamond", serif;
+  font-family: "Space Grotesk", sans-serif;
 }
 tr:last-child td { border-bottom: none; }
-.price { text-align: right; font-variant-numeric: oldstyle-nums; }
+.price { text-align: right; }
 
 form {
   display: flex;
@@ -299,12 +325,13 @@ form {
   max-width: 640px;
 }
 label {
-  font-size: 0.75rem;
+  font-size: 0.72rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--muted);
   margin-bottom: 0.4rem;
   display: block;
+  font-weight: 500;
 }
 input[type="text"], textarea {
   width: 100%;
@@ -326,20 +353,22 @@ textarea {
 button {
   align-self: flex-start;
   background: var(--accent);
-  color: var(--hero-ink);
+  color: var(--bg);
   border: none;
   padding: 0.8rem 2.2rem;
-  font-size: 0.78rem;
-  letter-spacing: 0.14em;
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
-  font-family: "EB Garamond", serif;
+  font-family: "Space Grotesk", sans-serif;
+  font-weight: 600;
   cursor: pointer;
+  border-radius: 999px;
   transition: background 0.15s ease;
 }
 button:hover { background: #000; }
 #submit-status {
   margin-top: 0.25rem;
-  font-size: 0.95rem;
+  font-size: 0.92rem;
   font-style: italic;
   color: var(--accent);
   min-height: 1.3em;
@@ -347,7 +376,7 @@ button:hover { background: #000; }
 #submit-status button {
   margin-left: 0.6rem;
   padding: 0.35rem 0.9rem;
-  font-size: 0.68rem;
+  font-size: 0.65rem;
 }
 #order-result {
   margin-top: 1.5rem;
@@ -365,7 +394,7 @@ button:hover { background: #000; }
 }
 .questions-box strong {
   display: block;
-  font-size: 0.75rem;
+  font-size: 0.72rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: #7a5a1e;
@@ -385,7 +414,7 @@ button:hover { background: #000; }
   background: #eef1e9;
   border: 1px solid #c9d2bb;
   font-style: italic;
-  font-size: 0.92rem;
+  font-size: 0.9rem;
   color: #46523a;
 }
 
@@ -406,20 +435,21 @@ button:hover { background: #000; }
   padding-left: 0.6rem;
 }
 .sample-meta {
-  font-size: 0.72rem;
+  font-size: 0.68rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--muted);
   margin-bottom: 0.35rem;
+  font-weight: 500;
 }
 .sample-message {
-  font-size: 1.02rem;
+  font-size: 1rem;
 }
 .section-hint {
   color: var(--muted);
   font-style: italic;
   margin: -0.8rem 0 1.5rem;
-  font-size: 0.92rem;
+  font-size: 0.9rem;
 }
 .loading, .error {
   color: var(--muted);
