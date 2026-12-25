@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bean & Bolt Order Intake</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    color-scheme: light;
+    --bg: #f3ede2;
+    --panel: #fffdf9;
+    --ink: #201c18;
+    --muted: #776e60;
+    --border: #ddd3c2;
+    --accent: #2a2621;
+    --hero-bg: #171511;
+    --hero-ink: #f3ede2;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "EB Garamond", Georgia, "Times New Roman", serif;
+    font-size: 1.05rem;
+  }
+
+  /* ---- hero / header ---- */
+  .hero {
+    background: var(--hero-bg);
+    color: var(--hero-ink);
+    padding: 2.5rem 3rem 3.5rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(115deg, rgba(255,255,255,0.05) 0%, rgba(255,255,255,0) 35%),
+      repeating-linear-gradient(100deg, rgba(255,255,255,0.025) 0px, rgba(255,255,255,0.025) 1px, transparent 1px, transparent 120px),
+      repeating-linear-gradient(10deg, rgba(255,255,255,0.02) 0px, rgba(255,255,255,0.02) 1px, transparent 1px, transparent 140px);
+    pointer-events: none;
+  }
+  .hero-top {
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 2rem;
+    flex-wrap: wrap;
+  }
+  .wordmark {
+    font-family: "Playfair Display", "EB Garamond", serif;
+    font-weight: 600;
+    font-size: clamp(2.4rem, 6vw, 4.2rem);
+    letter-spacing: 0.02em;
+    margin: 0;
+    line-height: 1;
+  }
+  .wordmark .amp {
+    font-style: italic;
+    font-weight: 500;
+    padding: 0 0.15em;
+    opacity: 0.85;
+  }
+  .hero-nav {
+    display: flex;
+    gap: 1.75rem;
+    align-items: center;
+    margin-top: 0.6rem;
+  }
+  .hero-nav a {
+    color: var(--hero-ink);
+    text-decoration: none;
+    font-family: "EB Garamond", serif;
+    font-size: 0.78rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    opacity: 0.8;
+    border-bottom: 1px solid transparent;
+    padding-bottom: 0.2rem;
+    transition: opacity 0.15s ease, border-color 0.15s ease;
+  }
+  .hero-nav a:hover {
+    opacity: 1;
+    border-color: rgba(243,237,226,0.5);
+  }
+  .hero-sub {
+    position: relative;
+    margin: 2.5rem 0 0;
+    font-style: italic;
+    font-size: 1.1rem;
+    opacity: 0.75;
+  }
+  .hero-caption {
+    position: relative;
+    margin: 0.5rem 0 0;
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    opacity: 0.55;
+  }
+
+  main {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 3rem 2rem 4rem;
+  }
+
+  section {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    padding: 2rem 2.25rem;
+    margin-bottom: 2.5rem;
+  }
+
+  h2 {
+    margin: 0 0 1.5rem;
+    font-family: "Playfair Display", serif;
+    font-weight: 600;
+    font-size: 1.5rem;
+    letter-spacing: 0.01em;
+    position: relative;
+    padding-bottom: 0.9rem;
+  }
+  h2::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 48px;
+    height: 1px;
+    background: var(--accent);
+    opacity: 0.6;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+  th, td {
+    text-align: left;
+    padding: 0.7rem 0.75rem;
+    border-bottom: 1px solid var(--border);
+    font-size: 0.98rem;
+  }
+  th {
+    color: var(--muted);
+    font-weight: 500;
+    text-transform: uppercase;
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    font-family: "EB Garamond", serif;
+  }
+  tr:last-child td { border-bottom: none; }
+  .price { text-align: right; font-variant-numeric: oldstyle-nums; }
+
+  form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.1rem;
+    max-width: 640px;
+  }
+  label {
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 0.4rem;
+    display: block;
+  }
+  input[type="text"], textarea {
+    width: 100%;
+    padding: 0.7rem 0.8rem;
+    border: 1px solid var(--border);
+    font-size: 1rem;
+    font-family: inherit;
+    background: var(--bg);
+    color: var(--ink);
+  }
+  input[type="text"]:focus, textarea:focus {
+    outline: none;
+    border-color: var(--accent);
+  }
+  textarea {
+    min-height: 140px;
+    resize: vertical;
+  }
+  button {
+    align-self: flex-start;
+    background: var(--accent);
+    color: var(--hero-ink);
+    border: none;
+    padding: 0.8rem 2.2rem;
+    font-size: 0.78rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    font-family: "EB Garamond", serif;
+    cursor: pointer;
+    transition: background 0.15s ease;
+  }
+  button:hover { background: #000; }
+  #submit-status {
+    margin-top: 0.25rem;
+    font-size: 0.95rem;
+    font-style: italic;
+    color: var(--accent);
+    min-height: 1.3em;
+  }
+
+  .sample-list {
+    display: flex;
+    flex-direction: column;
+  }
+  .sample-item {
+    border-bottom: 1px solid var(--border);
+    padding: 1rem 0.25rem;
+    cursor: pointer;
+    transition: background 0.15s ease, padding-left 0.15s ease;
+  }
+  .sample-item:first-child { padding-top: 0; }
+  .sample-item:last-child { border-bottom: none; }
+  .sample-item:hover {
+    background: var(--bg);
+    padding-left: 0.6rem;
+  }
+  .sample-meta {
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 0.35rem;
+  }
+  .sample-message {
+    font-size: 1.02rem;
+  }
+  .section-hint {
+    color: var(--muted);
+    font-style: italic;
+    margin: -0.8rem 0 1.5rem;
+    font-size: 0.92rem;
+  }
+  .loading, .error {
+    color: var(--muted);
+    font-style: italic;
+  }
+  .error { color: #a33; }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-top">
+    <p class="wordmark">BEAN <span class="amp">&amp;</span> BOLT</p>
+    <nav class="hero-nav">
+      <a href="#catalog">Catalog</a>
+      <a href="#order">New Order</a>
+      <a href="#samples">Samples</a>
+    </nav>
+  </div>
+  <p class="hero-sub">roasters</p>
+  <p class="hero-caption">Order intake &mdash; Session 1 POC</p>
+</header>
+
+<main>
+  <section id="catalog">
+    <h2>Catalog</h2>
+    <div id="catalog-container" class="loading">Loading catalog&hellip;</div>
+  </section>
+
+  <section id="order">
+    <h2>New Order</h2>
+    <form id="order-form">
+      <div>
+        <label for="customer-name">Customer name</label>
+        <input type="text" id="customer-name" name="customer-name" placeholder="e.g. Corner Café" required>
+      </div>
+      <div>
+        <label for="order-message">Order message</label>
+        <textarea id="order-message" name="order-message" placeholder="Paste or type the customer's order message here&hellip;" required></textarea>
+      </div>
+      <button type="submit">Submit</button>
+      <div id="submit-status"></div>
+    </form>
+  </section>
+
+  <section id="samples">
+    <h2>Sample Order Messages</h2>
+    <p class="section-hint">Click a message to copy it into the order message box above.</p>
+    <div id="samples-container" class="loading">Loading sample orders&hellip;</div>
+  </section>
+</main>
+
+<script>
+  async function loadCatalog() {
+    const container = document.getElementById('catalog-container');
+    try {
+      const res = await fetch('catalog.json');
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      const items = await res.json();
+
+      const table = document.createElement('table');
+      table.innerHTML = `
+        <thead>
+          <tr>
+            <th>SKU</th>
+            <th>Name</th>
+            <th>Roast</th>
+            <th>Bag size</th>
+            <th class="price">Price (ILS)</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      `;
+      const tbody = table.querySelector('tbody');
+      items.forEach(item => {
+        const row = document.createElement('tr');
+        row.innerHTML = `
+          <td>${escapeHtml(item.sku)}</td>
+          <td>${escapeHtml(item.name)}</td>
+          <td>${escapeHtml(item.roast)}</td>
+          <td>${escapeHtml(item.bag)}</td>
+          <td class="price">${escapeHtml(String(item.price))}</td>
+        `;
+        tbody.appendChild(row);
+      });
+
+      container.innerHTML = '';
+      container.appendChild(table);
+    } catch (err) {
+      container.textContent = 'Could not load catalog.json (' + err.message + ')';
+      container.className = 'error';
+    }
+  }
+
+  async function loadSampleOrders() {
+    const container = document.getElementById('samples-container');
+    const textarea = document.getElementById('order-message');
+    const customerField = document.getElementById('customer-name');
+
+    try {
+      const res = await fetch('sample-orders.json');
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      const samples = await res.json();
+
+      const list = document.createElement('div');
+      list.className = 'sample-list';
+
+      samples.forEach(sample => {
+        const item = document.createElement('div');
+        item.className = 'sample-item';
+        item.innerHTML = `
+          <div class="sample-meta">${escapeHtml(sample.customer)} &middot; ${escapeHtml(sample.channel)} &middot; ${escapeHtml(sample.received_at)}</div>
+          <div class="sample-message">${escapeHtml(sample.message)}</div>
+        `;
+        item.addEventListener('click', () => {
+          textarea.value = sample.message;
+          if (!customerField.value) {
+            customerField.value = sample.customer;
+          }
+          textarea.focus();
+        });
+        list.appendChild(item);
+      });
+
+      container.innerHTML = '';
+      container.appendChild(list);
+    } catch (err) {
+      container.textContent = 'Could not load sample-orders.json (' + err.message + ')';
+      container.className = 'error';
+    }
+  }
+
+  function escapeHtml(str) {
+    const div = document.createElement('div');
+    div.textContent = str;
+    return div.innerHTML;
+  }
+
+  document.getElementById('order-form').addEventListener('submit', (e) => {
+    e.preventDefault();
+    document.getElementById('submit-status').textContent = 'Order processing is connected in Session 2.';
+  });
+
+  loadCatalog();
+  loadSampleOrders();
+</script>
+
+</body>
+</html>
