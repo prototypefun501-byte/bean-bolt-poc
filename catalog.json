@@ -1,0 +1,10 @@
+[
+  { "sku": "ETH-YIR-1K", "name": "Ethiopia Yirgacheffe", "roast": "light", "bag": "1 kg", "price": 120 },
+  { "sku": "ETH-YIR-250", "name": "Ethiopia Yirgacheffe", "roast": "light", "bag": "250 g", "price": 36 },
+  { "sku": "COL-HUI-1K", "name": "Colombia Huila", "roast": "medium", "bag": "1 kg", "price": 105 },
+  { "sku": "GUA-ANT-1K", "name": "Guatemala Antigua", "roast": "medium", "bag": "1 kg", "price": 115 },
+  { "sku": "BRA-CER-1K", "name": "Brazil Cerrado", "roast": "medium-dark", "bag": "1 kg", "price": 90 },
+  { "sku": "HOUSE-ESP-1K", "name": "House Espresso blend", "roast": "dark", "bag": "1 kg", "price": 95 },
+  { "sku": "HOUSE-ESP-250", "name": "House Espresso blend", "roast": "dark", "bag": "250 g", "price": 28 },
+  { "sku": "DECAF-COL-1K", "name": "Decaf Colombia", "roast": "medium", "bag": "1 kg", "price": 110 }
+]

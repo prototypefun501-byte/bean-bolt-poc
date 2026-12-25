@@ -1,0 +1,14 @@
+[
+  { "id": "S1", "customer": "Café Lior", "channel": "whatsapp", "received_at": "2026-12-06T09:12",
+    "message": "Hi Dana, for Tuesday please: 6 kg house espresso and 2 kg Colombia. Thanks!" },
+  { "id": "S2", "customer": "Office Hub", "channel": "email", "received_at": "2026-12-06T10:05",
+    "message": "Same as usual but double the Ethiopian this week." },
+  { "id": "S3", "customer": "Nook Bakery", "channel": "whatsapp", "received_at": "2026-12-06T11:40",
+    "message": "Can we get 4 bags of the Kenyan you had last month + 3 espresso" },
+  { "id": "S4", "customer": "Café Lior", "channel": "whatsapp", "received_at": "2026-12-06T12:20",
+    "message": "add 1 decaf to tuesday's order pls" },
+  { "id": "S5", "customer": "Studio Brew", "channel": "email", "received_at": "2026-12-06T13:15",
+    "message": "We need 10 x 250g Yirgacheffe and 5 x 1kg Brazil, delivery Friday." },
+  { "id": "S6", "customer": "Green Desk", "channel": "whatsapp", "received_at": "2026-12-06T16:30",
+    "message": "the usual, as early as you can" }
+]
