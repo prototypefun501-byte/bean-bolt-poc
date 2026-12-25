@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sample Orders — Bean & Bolt</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="header-bar">
+  <a class="wordmark-small" href="index.html">bean <span class="amp">&amp;</span> bolt</a>
+  <nav class="site-nav">
+    <a href="index.html" class="pill">New Order</a>
+    <a href="catalog.html">Catalog</a>
+    <a href="samples.html" aria-current="page">Samples</a>
+    <span class="burger"><span></span><span></span><span></span></span>
+  </nav>
+</header>
+
+<main>
+  <section id="samples">
+    <h2>Sample Order Messages</h2>
+    <p class="section-hint">Click a message to send it to the New Order page with the text filled in.</p>
+    <div id="samples-container" class="loading">Loading sample orders&hellip;</div>
+  </section>
+</main>
+
+<script>
+  function escapeHtml(str) {
+    const div = document.createElement('div');
+    div.textContent = str;
+    return div.innerHTML;
+  }
+
+  async function loadSampleOrders() {
+    const container = document.getElementById('samples-container');
+
+    try {
+      const res = await fetch('sample-orders.json');
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      const samples = await res.json();
+
+      const list = document.createElement('div');
+      list.className = 'sample-list';
+
+      samples.forEach(sample => {
+        const item = document.createElement('div');
+        item.className = 'sample-item';
+        item.innerHTML = `
+          <div class="sample-meta">${escapeHtml(sample.customer)} &middot; ${escapeHtml(sample.channel)} &middot; ${escapeHtml(sample.received_at)}</div>
+          <div class="sample-message">${escapeHtml(sample.message)}</div>
+        `;
+        item.addEventListener('click', () => {
+          localStorage.setItem('bb_pending_order', JSON.stringify({
+            customer: sample.customer,
+            message: sample.message
+          }));
+          window.location.href = 'index.html';
+        });
+        list.appendChild(item);
+      });
+
+      container.innerHTML = '';
+      container.appendChild(list);
+    } catch (err) {
+      container.textContent = 'Could not load sample-orders.json (' + err.message + ')';
+      container.className = 'error';
+    }
+  }
+
+  loadSampleOrders();
+</script>
+
+</body>
+</html>

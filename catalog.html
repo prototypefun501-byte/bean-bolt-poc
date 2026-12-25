@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Catalog — Bean & Bolt</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="header-bar">
+  <a class="wordmark-small" href="index.html">bean <span class="amp">&amp;</span> bolt</a>
+  <nav class="site-nav">
+    <a href="index.html" class="pill">New Order</a>
+    <a href="catalog.html" aria-current="page">Catalog</a>
+    <a href="samples.html">Samples</a>
+    <span class="burger"><span></span><span></span><span></span></span>
+  </nav>
+</header>
+
+<main>
+  <section id="catalog">
+    <h2>Our Coffees</h2>
+    <div id="bags-container" class="loading">Loading coffees&hellip;</div>
+
+    <h3 class="subhead">Full catalog</h3>
+    <div id="info-container" class="loading">Loading catalog&hellip;</div>
+  </section>
+</main>
+
+<script>
+  const ROAST_PALETTE = {
+    'light':       { front: '#3f5c74', side: '#28394a', text: '#f3ede2' },
+    'medium':      { front: '#e8dcc0', side: '#c7b48d', text: '#15110d' },
+    'medium-dark': { front: '#92503a', side: '#693a28', text: '#f6efe2' },
+    'dark':        { front: '#2d1f16', side: '#190f09', text: '#f3ede2' }
+  };
+
+  function roastKey(roast) {
+    return String(roast).toLowerCase().replace(/\s+/g, '-');
+  }
+
+  function initials(name) {
+    return name
+      .split(/\s+/)
+      .map(w => w[0])
+      .join('')
+      .slice(0, 3)
+      .toUpperCase();
+  }
+
+  function escapeHtml(str) {
+    const div = document.createElement('div');
+    div.textContent = str;
+    return div.innerHTML;
+  }
+
+  function wrapLines(text, maxChars) {
+    const words = text.split(/\s+/);
+    const lines = [];
+    let current = '';
+    words.forEach(word => {
+      const candidate = current ? current + ' ' + word : word;
+      if (candidate.length > maxChars && current) {
+        lines.push(current);
+        current = word;
+      } else {
+        current = candidate;
+      }
+    });
+    if (current) lines.push(current);
+    return lines;
+  }
+
+  function bagSvg(item) {
+    const palette = ROAST_PALETTE[roastKey(item.roast)] || ROAST_PALETTE.medium;
+    const uid = item.sku.replace(/[^a-zA-Z0-9]/g, '');
+    const nameLines = wrapLines(item.name, 13);
+    const nameStartY = nameLines.length > 1 ? 118 : 126;
+
+    const nameTspans = nameLines.map((line, i) => `
+      <tspan x="100" dy="${i === 0 ? 0 : 17}">${escapeHtml(line)}</tspan>
+    `).join('');
+
+    return `
+      <svg class="bag-svg" viewBox="0 0 200 260" style="color:${palette.text}" role="img" aria-label="${escapeHtml(item.name)}, ${escapeHtml(item.roast)} roast, ${escapeHtml(item.bag)}">
+        <defs>
+          <filter id="shadow-${uid}" x="-50%" y="-50%" width="200%" height="200%">
+            <feGaussianBlur stdDeviation="5" />
+          </filter>
+          <linearGradient id="sheen-${uid}" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#fff" stop-opacity="0.22" />
+            <stop offset="0.4" stop-color="#fff" stop-opacity="0" />
+          </linearGradient>
+        </defs>
+
+        <ellipse cx="104" cy="250" rx="76" ry="9" fill="#000" opacity="0.28" filter="url(#shadow-${uid})" />
+
+        <!-- side face (depth) -->
+        <path d="M154,22 L178,34 L190,218 Q190,236 172,240 L166,222 Z" fill="${palette.side}" />
+
+        <!-- top heat-seal flap -->
+        <path d="M40,10 L160,10 L154,22 L46,22 Z" fill="${palette.side}" />
+
+        <!-- front face -->
+        <path d="M46,22 L154,22 L166,222 Q166,242 146,242 L54,242 Q34,242 34,222 L46,22 Z" fill="${palette.front}" />
+        <path d="M46,22 L154,22 L166,222 Q166,242 146,242 L54,242 Q34,242 34,222 L46,22 Z" fill="url(#sheen-${uid})" />
+
+        <!-- center gusset fold -->
+        <line x1="100" y1="58" x2="100" y2="224" stroke="currentColor" stroke-width="1" opacity="0.25" />
+
+        <!-- monogram -->
+        <circle cx="100" cy="68" r="15" fill="none" stroke="currentColor" stroke-width="1.2" opacity="0.9" />
+        <text x="100" y="72" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="11" fill="currentColor">${escapeHtml(initials(item.name))}</text>
+
+        <!-- name -->
+        <text x="100" y="${nameStartY}" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="15" fill="currentColor">${nameTspans}</text>
+
+        <!-- roast -->
+        <text x="100" y="166" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-style="italic" font-size="9" letter-spacing="0.5" fill="currentColor" opacity="0.85">${escapeHtml(item.roast).toUpperCase()} ROAST</text>
+
+        <!-- weight -->
+        <text x="100" y="222" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-weight="500" font-size="10" letter-spacing="1" fill="currentColor" opacity="0.9">${escapeHtml(item.bag).toUpperCase()}</text>
+      </svg>
+    `;
+  }
+
+  function renderBags(items) {
+    const container = document.getElementById('bags-container');
+    const grid = document.createElement('div');
+    grid.className = 'bag-grid';
+
+    items.forEach(item => {
+      const tile = document.createElement('div');
+      tile.className = 'bag-tile';
+      tile.innerHTML = bagSvg(item);
+      grid.appendChild(tile);
+    });
+
+    container.innerHTML = '';
+    container.appendChild(grid);
+  }
+
+  function renderInfoGrid(items) {
+    const container = document.getElementById('info-container');
+    const grid = document.createElement('div');
+    grid.className = 'info-grid';
+
+    items.forEach(item => {
+      const block = document.createElement('div');
+      block.className = 'info-item';
+      block.innerHTML = `
+        <div class="info-label">SKU</div>
+        <div class="info-sku">${escapeHtml(item.sku)}</div>
+        <div class="info-name">${escapeHtml(item.name)}</div>
+        <div class="info-roast">${escapeHtml(item.roast)} roast</div>
+        <div class="info-weight">${escapeHtml(item.bag)}</div>
+        <div class="info-price">${escapeHtml(String(item.price))} ILS</div>
+      `;
+      grid.appendChild(block);
+    });
+
+    container.innerHTML = '';
+    container.appendChild(grid);
+  }
+
+  async function loadCatalog() {
+    const bagsContainer = document.getElementById('bags-container');
+    const infoContainer = document.getElementById('info-container');
+    try {
+      const res = await fetch('catalog.json');
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      const items = await res.json();
+      renderBags(items);
+      renderInfoGrid(items);
+    } catch (err) {
+      const msg = 'Could not load catalog.json (' + err.message + ')';
+      bagsContainer.textContent = msg;
+      bagsContainer.className = 'error';
+      infoContainer.textContent = msg;
+      infoContainer.className = 'error';
+    }
+  }
+
+  loadCatalog();
+</script>
+
+</body>
+</html>
