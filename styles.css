@@ -189,10 +189,11 @@ h3.subhead {
   align-items: flex-end;
   justify-content: center;
 }
-.bag-svg {
+.bag-photo {
   width: 100%;
   height: auto;
-  filter: drop-shadow(0 10px 14px rgba(21,17,13,0.18));
+  display: block;
+  filter: drop-shadow(0 14px 16px rgba(21,17,13,0.22));
 }
 
 /* ---- per-item catalog info blocks (mirrors bag-grid columns) ---- */
