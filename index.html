@@ -250,6 +250,41 @@
     font-style: italic;
   }
   .error { color: #a33; }
+
+  #submit-status button {
+    margin-left: 0.6rem;
+    padding: 0.35rem 0.9rem;
+    font-size: 0.68rem;
+  }
+  #order-result {
+    margin-top: 1.5rem;
+  }
+  #order-result .result-field {
+    margin: 0 0 1rem;
+    font-style: normal;
+  }
+  .questions-box {
+    margin-top: 1.25rem;
+    padding: 1rem 1.2rem;
+    background: #fbeed6;
+    border: 1px solid #e3c791;
+    border-left: 4px solid #b8842f;
+  }
+  .questions-box strong {
+    display: block;
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #7a5a1e;
+    margin-bottom: 0.5rem;
+  }
+  .questions-box ul {
+    margin: 0;
+    padding-left: 1.2rem;
+  }
+  .questions-box li {
+    margin-bottom: 0.3rem;
+  }
 </style>
 </head>
 <body>
@@ -286,6 +321,7 @@
       </div>
       <button type="submit">Submit</button>
       <div id="submit-status"></div>
+      <div id="order-result" hidden></div>
     </form>
   </section>
 
@@ -297,12 +333,16 @@
 </main>
 
 <script>
+  const WEBHOOK_URL = "https://prototype501fun.app.n8n.cloud/webhook/order";
+  let catalogItems = [];
+
   async function loadCatalog() {
     const container = document.getElementById('catalog-container');
     try {
       const res = await fetch('catalog.json');
       if (!res.ok) throw new Error('HTTP ' + res.status);
       const items = await res.json();
+      catalogItems = items;
 
       const table = document.createElement('table');
       table.innerHTML = `
@@ -382,9 +422,91 @@
     return div.innerHTML;
   }
 
+  function formatLocalDateTime(date) {
+    const pad = n => String(n).padStart(2, '0');
+    return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}T${pad(date.getHours())}:${pad(date.getMinutes())}`;
+  }
+
+  function skuToName(sku) {
+    const match = catalogItems.find(i => i.sku === sku);
+    return match ? match.name : sku;
+  }
+
+  function renderOrderResult(order) {
+    const statusEl = document.getElementById('submit-status');
+    const resultEl = document.getElementById('order-result');
+    statusEl.textContent = '';
+
+    const items = Array.isArray(order.items) ? order.items : [];
+    const itemRows = items.map(item => `
+      <tr>
+        <td>${escapeHtml(skuToName(item.sku))}</td>
+        <td class="price">${escapeHtml(String(item.quantity))}</td>
+      </tr>
+    `).join('');
+
+    const questions = Array.isArray(order.questions) ? order.questions : [];
+    const questionsHtml = questions.length ? `
+      <div class="questions-box">
+        <strong>Questions for the customer</strong>
+        <ul>${questions.map(q => `<li>${escapeHtml(q)}</li>`).join('')}</ul>
+      </div>
+    ` : '';
+
+    resultEl.innerHTML = `
+      <p class="result-field"><strong>Delivery date:</strong> ${escapeHtml(order.delivery_date || '—')}</p>
+      <table>
+        <thead><tr><th>Product</th><th class="price">Qty</th></tr></thead>
+        <tbody>${itemRows || '<tr><td colspan="2">No items</td></tr>'}</tbody>
+      </table>
+      ${questionsHtml}
+    `;
+    resultEl.hidden = false;
+  }
+
+  function showSubmitError(statusLabel, payload) {
+    const statusEl = document.getElementById('submit-status');
+    statusEl.innerHTML = '';
+    statusEl.append(`Request failed (${statusLabel}). `);
+    const retryBtn = document.createElement('button');
+    retryBtn.type = 'button';
+    retryBtn.textContent = 'Try again';
+    retryBtn.addEventListener('click', () => submitOrder(payload));
+    statusEl.appendChild(retryBtn);
+  }
+
+  async function submitOrder(payload) {
+    const statusEl = document.getElementById('submit-status');
+    const resultEl = document.getElementById('order-result');
+    resultEl.hidden = true;
+    resultEl.innerHTML = '';
+    statusEl.textContent = 'Processing order...';
+
+    try {
+      const res = await fetch(WEBHOOK_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      if (!res.ok) {
+        showSubmitError(`status ${res.status}`, payload);
+        return;
+      }
+      const order = await res.json();
+      renderOrderResult(order);
+    } catch (err) {
+      showSubmitError('network error', payload);
+    }
+  }
+
   document.getElementById('order-form').addEventListener('submit', (e) => {
     e.preventDefault();
-    document.getElementById('submit-status').textContent = 'Order processing is connected in Session 2.';
+    const payload = {
+      customer: document.getElementById('customer-name').value,
+      message: document.getElementById('order-message').value,
+      received_at: formatLocalDateTime(new Date())
+    };
+    submitOrder(payload);
   });
 
   loadCatalog();
