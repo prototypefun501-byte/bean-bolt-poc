@@ -16,8 +16,8 @@
     --muted: #776e60;
     --border: #ddd3c2;
     --accent: #2a2621;
-    --hero-bg: #171511;
-    --hero-ink: #f3ede2;
+    --hero-bg: #110d09;
+    --hero-ink: #f6efe2;
   }
   * { box-sizing: border-box; }
   body {
@@ -28,94 +28,119 @@
     font-size: 1.05rem;
   }
 
-  /* ---- hero / header ---- */
+  /* ---- hero ---- */
   .hero {
     background: var(--hero-bg);
     color: var(--hero-ink);
-    padding: 2.5rem 3rem 3.5rem;
     position: relative;
     overflow: hidden;
+    min-height: 88vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 2.2rem 3rem 3rem;
   }
   .hero::before {
     content: "";
     position: absolute;
     inset: 0;
     background:
-      linear-gradient(115deg, rgba(255,255,255,0.05) 0%, rgba(255,255,255,0) 35%),
-      repeating-linear-gradient(100deg, rgba(255,255,255,0.025) 0px, rgba(255,255,255,0.025) 1px, transparent 1px, transparent 120px),
-      repeating-linear-gradient(10deg, rgba(255,255,255,0.02) 0px, rgba(255,255,255,0.02) 1px, transparent 1px, transparent 140px);
+      radial-gradient(420px 320px at 18% 18%, rgba(237,180,110,0.16), transparent 70%),
+      radial-gradient(360px 300px at 78% 12%, rgba(237,180,110,0.10), transparent 70%),
+      radial-gradient(500px 420px at 85% 75%, rgba(120,90,60,0.14), transparent 70%),
+      linear-gradient(180deg, #171310 0%, #110d09 55%, #0b0907 100%);
     pointer-events: none;
   }
-  .hero-top {
-    position: relative;
-    display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: 2rem;
-    flex-wrap: wrap;
-  }
-  .wordmark {
-    font-family: "Playfair Display", "EB Garamond", serif;
-    font-weight: 600;
-    font-size: clamp(2.4rem, 6vw, 4.2rem);
-    letter-spacing: 0.02em;
-    margin: 0;
-    line-height: 1;
-  }
-  .wordmark .amp {
-    font-style: italic;
-    font-weight: 500;
-    padding: 0 0.15em;
-    opacity: 0.85;
+  .hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+      repeating-linear-gradient(100deg, rgba(255,255,255,0.025) 0px, rgba(255,255,255,0.025) 1px, transparent 1px, transparent 110px),
+      repeating-linear-gradient(8deg, rgba(255,255,255,0.02) 0px, rgba(255,255,255,0.02) 1px, transparent 1px, transparent 140px);
+    pointer-events: none;
   }
   .hero-nav {
+    position: relative;
     display: flex;
-    gap: 1.75rem;
     align-items: center;
-    margin-top: 0.6rem;
+    justify-content: flex-end;
+    gap: 2rem;
   }
   .hero-nav a {
     color: var(--hero-ink);
     text-decoration: none;
     font-family: "EB Garamond", serif;
-    font-size: 0.78rem;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    opacity: 0.8;
+    font-size: 0.85rem;
+    letter-spacing: 0.08em;
+    opacity: 0.85;
     border-bottom: 1px solid transparent;
     padding-bottom: 0.2rem;
     transition: opacity 0.15s ease, border-color 0.15s ease;
   }
   .hero-nav a:hover {
     opacity: 1;
-    border-color: rgba(243,237,226,0.5);
+    border-color: rgba(246,239,226,0.5);
   }
-  .hero-sub {
+  .hero-nav .pill {
+    border: 1px solid rgba(246,239,226,0.5);
+    border-radius: 999px;
+    padding: 0.55rem 1.3rem;
+    opacity: 1;
+  }
+  .hero-nav .pill:hover {
+    background: rgba(246,239,226,0.08);
+  }
+  .hero-nav .burger {
+    width: 22px;
+    height: 14px;
     position: relative;
-    margin: 2.5rem 0 0;
+    opacity: 0.8;
+  }
+  .hero-nav .burger span {
+    position: absolute;
+    left: 0; right: 0;
+    height: 1px;
+    background: var(--hero-ink);
+  }
+  .hero-nav .burger span:nth-child(1) { top: 0; }
+  .hero-nav .burger span:nth-child(2) { top: 6px; }
+  .hero-nav .burger span:nth-child(3) { top: 12px; }
+
+  .wordmark {
+    position: relative;
+    font-family: "Playfair Display", serif;
+    font-weight: 600;
     font-style: italic;
-    font-size: 1.1rem;
-    opacity: 0.75;
+    font-size: clamp(3.2rem, 11vw, 7.5rem);
+    letter-spacing: -0.01em;
+    margin: 0;
+    line-height: 0.95;
+  }
+  .wordmark .amp {
+    font-weight: 500;
+    opacity: 0.85;
+    padding: 0 0.05em;
   }
   .hero-caption {
     position: relative;
-    margin: 0.5rem 0 0;
-    font-size: 0.75rem;
-    letter-spacing: 0.08em;
+    margin: 0.9rem 0 0;
+    font-size: 0.78rem;
+    letter-spacing: 0.1em;
     text-transform: uppercase;
-    opacity: 0.55;
+    opacity: 0.6;
   }
 
   main {
-    max-width: 960px;
+    max-width: 1040px;
     margin: 0 auto;
-    padding: 3rem 2rem 4rem;
+    padding: 3.5rem 2rem 4rem;
   }
 
   section {
     background: var(--panel);
     border: 1px solid var(--border);
-    padding: 2rem 2.25rem;
+    padding: 2.25rem 2.25rem 2.5rem;
     margin-bottom: 2.5rem;
   }
 
@@ -123,7 +148,7 @@
     margin: 0 0 1.5rem;
     font-family: "Playfair Display", serif;
     font-weight: 600;
-    font-size: 1.5rem;
+    font-size: 1.6rem;
     letter-spacing: 0.01em;
     position: relative;
     padding-bottom: 0.9rem;
@@ -138,6 +163,83 @@
     background: var(--accent);
     opacity: 0.6;
   }
+  h3.subhead {
+    font-family: "EB Garamond", serif;
+    font-style: italic;
+    font-weight: 500;
+    font-size: 1.05rem;
+    color: var(--muted);
+    margin: 2.75rem 0 1.25rem;
+  }
+
+  /* ---- coffee bags ---- */
+  .bag-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 1.6rem;
+  }
+  .bag-card {
+    position: relative;
+    aspect-ratio: 3 / 4;
+    border-radius: 4px 4px 22px 22px;
+    clip-path: polygon(10% 0%, 90% 0%, 100% 7%, 100% 100%, 0% 100%, 0% 7%);
+    padding: 1.5rem 1.1rem 1.1rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    text-align: center;
+    box-shadow: 0 16px 32px rgba(17,13,9,0.22), inset 0 0 0 1px rgba(255,255,255,0.07);
+  }
+  .bag-card::before {
+    content: "";
+    position: absolute;
+    top: 16%;
+    left: 8%;
+    right: 8%;
+    height: 1px;
+    background: rgba(255,255,255,0.22);
+  }
+  .bag-mark {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    border: 1px solid currentColor;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: "Playfair Display", serif;
+    font-size: 0.62rem;
+    letter-spacing: 0.02em;
+    opacity: 0.85;
+    margin-top: 0.6rem;
+  }
+  .bag-name {
+    font-family: "Playfair Display", serif;
+    font-weight: 600;
+    font-size: 1.05rem;
+    line-height: 1.2;
+    margin: 0.4rem 0 0.3rem;
+  }
+  .bag-sub {
+    font-size: 0.72rem;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    opacity: 0.75;
+  }
+  .bag-weight {
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    opacity: 0.8;
+    border-top: 1px solid rgba(255,255,255,0.22);
+    padding-top: 0.6rem;
+    width: 100%;
+  }
+  .bag-roast-light   { background: linear-gradient(165deg, #44617a 0%, #2d4357 100%); color: #f3ede2; }
+  .bag-roast-medium  { background: linear-gradient(165deg, #e6dac1 0%, #d0bf9e 100%); color: #2a2621; }
+  .bag-roast-medium-dark { background: linear-gradient(165deg, #8f4e35 0%, #6c3625 100%); color: #f6efe2; }
+  .bag-roast-dark    { background: linear-gradient(165deg, #30221a 0%, #1b130d 100%); color: #f3ede2; }
 
   table {
     width: 100%;
@@ -255,21 +357,24 @@
 <body>
 
 <header class="hero">
-  <div class="hero-top">
-    <p class="wordmark">BEAN <span class="amp">&amp;</span> BOLT</p>
-    <nav class="hero-nav">
-      <a href="#catalog">Catalog</a>
-      <a href="#order">New Order</a>
-      <a href="#samples">Samples</a>
-    </nav>
+  <nav class="hero-nav">
+    <a href="#catalog">Catalog</a>
+    <a href="#order" class="pill">New Order</a>
+    <a href="#samples">Samples</a>
+    <span class="burger"><span></span><span></span><span></span></span>
+  </nav>
+  <div>
+    <p class="wordmark">bean <span class="amp">&amp;</span> bolt</p>
+    <p class="hero-caption">Order intake &mdash; Session 1 POC</p>
   </div>
-  <p class="hero-sub">roasters</p>
-  <p class="hero-caption">Order intake &mdash; Session 1 POC</p>
 </header>
 
 <main>
   <section id="catalog">
-    <h2>Catalog</h2>
+    <h2>Our Coffees</h2>
+    <div id="bags-container" class="loading">Loading coffees&hellip;</div>
+
+    <h3 class="subhead">Full catalog</h3>
     <div id="catalog-container" class="loading">Loading catalog&hellip;</div>
   </section>
 
@@ -297,44 +402,90 @@
 </main>
 
 <script>
-  async function loadCatalog() {
+  function roastClass(roast) {
+    const key = String(roast).toLowerCase().replace(/\s+/g, '-');
+    return 'bag-roast-' + key;
+  }
+
+  function initials(name) {
+    return name
+      .split(/\s+/)
+      .map(w => w[0])
+      .join('')
+      .slice(0, 3)
+      .toUpperCase();
+  }
+
+  function renderBags(items) {
+    const container = document.getElementById('bags-container');
+    const grid = document.createElement('div');
+    grid.className = 'bag-grid';
+
+    items.forEach(item => {
+      const card = document.createElement('div');
+      card.className = 'bag-card ' + roastClass(item.roast);
+      card.innerHTML = `
+        <div class="bag-mark">${escapeHtml(initials(item.name))}</div>
+        <div>
+          <div class="bag-name">${escapeHtml(item.name)}</div>
+          <div class="bag-sub">${escapeHtml(item.roast)} roast</div>
+        </div>
+        <div class="bag-weight">${escapeHtml(item.bag)}</div>
+      `;
+      grid.appendChild(card);
+    });
+
+    container.innerHTML = '';
+    container.appendChild(grid);
+  }
+
+  function renderTable(items) {
     const container = document.getElementById('catalog-container');
+    const table = document.createElement('table');
+    table.innerHTML = `
+      <thead>
+        <tr>
+          <th>SKU</th>
+          <th>Name</th>
+          <th>Roast</th>
+          <th>Bag size</th>
+          <th class="price">Price (ILS)</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    `;
+    const tbody = table.querySelector('tbody');
+    items.forEach(item => {
+      const row = document.createElement('tr');
+      row.innerHTML = `
+        <td>${escapeHtml(item.sku)}</td>
+        <td>${escapeHtml(item.name)}</td>
+        <td>${escapeHtml(item.roast)}</td>
+        <td>${escapeHtml(item.bag)}</td>
+        <td class="price">${escapeHtml(String(item.price))}</td>
+      `;
+      tbody.appendChild(row);
+    });
+
+    container.innerHTML = '';
+    container.appendChild(table);
+  }
+
+  async function loadCatalog() {
+    const bagsContainer = document.getElementById('bags-container');
+    const tableContainer = document.getElementById('catalog-container');
     try {
       const res = await fetch('catalog.json');
       if (!res.ok) throw new Error('HTTP ' + res.status);
       const items = await res.json();
-
-      const table = document.createElement('table');
-      table.innerHTML = `
-        <thead>
-          <tr>
-            <th>SKU</th>
-            <th>Name</th>
-            <th>Roast</th>
-            <th>Bag size</th>
-            <th class="price">Price (ILS)</th>
-          </tr>
-        </thead>
-        <tbody></tbody>
-      `;
-      const tbody = table.querySelector('tbody');
-      items.forEach(item => {
-        const row = document.createElement('tr');
-        row.innerHTML = `
-          <td>${escapeHtml(item.sku)}</td>
-          <td>${escapeHtml(item.name)}</td>
-          <td>${escapeHtml(item.roast)}</td>
-          <td>${escapeHtml(item.bag)}</td>
-          <td class="price">${escapeHtml(String(item.price))}</td>
-        `;
-        tbody.appendChild(row);
-      });
-
-      container.innerHTML = '';
-      container.appendChild(table);
+      renderBags(items);
+      renderTable(items);
     } catch (err) {
-      container.textContent = 'Could not load catalog.json (' + err.message + ')';
-      container.className = 'error';
+      const msg = 'Could not load catalog.json (' + err.message + ')';
+      bagsContainer.textContent = msg;
+      bagsContainer.className = 'error';
+      tableContainer.textContent = msg;
+      tableContainer.className = 'error';
     }
   }
 
