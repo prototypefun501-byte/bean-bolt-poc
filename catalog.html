@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Catalog — Bean & Bolt</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,350;12..96,500&family=EB+Garamond:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="header-bar">
+  <a class="wordmark-small" href="index.html">bean <span class="amp">&amp;</span> bolt</a>
+  <nav class="site-nav">
+    <a href="index.html" class="pill">New Order</a>
+    <a href="catalog.html" aria-current="page">Catalog</a>
+    <a href="samples.html">Samples</a>
+    <span class="burger"><span></span><span></span><span></span></span>
+  </nav>
+</header>
+
+<main>
+  <section id="catalog">
+    <h2>Our Coffees</h2>
+    <div id="bags-container" class="loading">Loading coffees&hellip;</div>
+
+    <h3 class="subhead">Full catalog</h3>
+    <div id="catalog-container" class="loading">Loading catalog&hellip;</div>
+  </section>
+</main>
+
+<script>
+  function roastClass(roast) {
+    const key = String(roast).toLowerCase().replace(/\s+/g, '-');
+    return 'bag-roast-' + key;
+  }
+
+  function initials(name) {
+    return name
+      .split(/\s+/)
+      .map(w => w[0])
+      .join('')
+      .slice(0, 3)
+      .toUpperCase();
+  }
+
+  function escapeHtml(str) {
+    const div = document.createElement('div');
+    div.textContent = str;
+    return div.innerHTML;
+  }
+
+  function renderBags(items) {
+    const container = document.getElementById('bags-container');
+    const grid = document.createElement('div');
+    grid.className = 'bag-grid';
+
+    items.forEach(item => {
+      const card = document.createElement('div');
+      card.className = 'bag-card ' + roastClass(item.roast);
+      card.innerHTML = `
+        <div class="bag-mark">${escapeHtml(initials(item.name))}</div>
+        <div>
+          <div class="bag-name">${escapeHtml(item.name)}</div>
+          <div class="bag-sub">${escapeHtml(item.roast)} roast</div>
+        </div>
+        <div class="bag-weight">${escapeHtml(item.bag)}</div>
+      `;
+      grid.appendChild(card);
+    });
+
+    container.innerHTML = '';
+    container.appendChild(grid);
+  }
+
+  function renderTable(items) {
+    const container = document.getElementById('catalog-container');
+    const table = document.createElement('table');
+    table.innerHTML = `
+      <thead>
+        <tr>
+          <th>SKU</th>
+          <th>Name</th>
+          <th>Roast</th>
+          <th>Bag size</th>
+          <th class="price">Price (ILS)</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    `;
+    const tbody = table.querySelector('tbody');
+    items.forEach(item => {
+      const row = document.createElement('tr');
+      row.innerHTML = `
+        <td>${escapeHtml(item.sku)}</td>
+        <td>${escapeHtml(item.name)}</td>
+        <td>${escapeHtml(item.roast)}</td>
+        <td>${escapeHtml(item.bag)}</td>
+        <td class="price">${escapeHtml(String(item.price))}</td>
+      `;
+      tbody.appendChild(row);
+    });
+
+    container.innerHTML = '';
+    container.appendChild(table);
+  }
+
+  async function loadCatalog() {
+    const bagsContainer = document.getElementById('bags-container');
+    const tableContainer = document.getElementById('catalog-container');
+    try {
+      const res = await fetch('catalog.json');
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      const items = await res.json();
+      renderBags(items);
+      renderTable(items);
+    } catch (err) {
+      const msg = 'Could not load catalog.json (' + err.message + ')';
+      bagsContainer.textContent = msg;
+      bagsContainer.className = 'error';
+      tableContainer.textContent = msg;
+      tableContainer.className = 'error';
+    }
+  }
+
+  loadCatalog();
+</script>
+
+</body>
+</html>
