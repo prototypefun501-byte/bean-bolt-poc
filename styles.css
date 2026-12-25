@@ -187,24 +187,44 @@ h3.subhead {
 .bag-card {
   position: relative;
   aspect-ratio: 3 / 4;
-  border-radius: 4px 4px 22px 22px;
-  clip-path: polygon(10% 0%, 90% 0%, 100% 7%, 100% 100%, 0% 100%, 0% 7%);
-  padding: 1.5rem 1.1rem 1.1rem;
+  border-radius: 10px 10px 32px 32px;
+  padding: 1.9rem 1.1rem 1.1rem;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: space-between;
   text-align: center;
-  box-shadow: 0 16px 32px rgba(21,17,13,0.18), inset 0 0 0 1px rgba(255,255,255,0.07);
+  overflow: hidden;
+  box-shadow:
+    0 24px 30px -10px rgba(21,17,13,0.4),
+    0 6px 12px rgba(21,17,13,0.2),
+    inset 0 0 0 1px rgba(255,255,255,0.08);
 }
 .bag-card::before {
+  /* crimped heat-seal along the top edge */
   content: "";
   position: absolute;
-  top: 16%;
-  left: 8%;
-  right: 8%;
-  height: 1px;
-  background: rgba(255,255,255,0.22);
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 11px;
+  background-image:
+    linear-gradient(135deg, transparent 46%, rgba(255,255,255,0.4) 50%, transparent 54%),
+    linear-gradient(45deg, transparent 46%, rgba(255,255,255,0.4) 50%, transparent 54%);
+  background-size: 14px 11px;
+  background-repeat: repeat-x;
+  opacity: 0.85;
+}
+.bag-card::after {
+  /* center gusset fold */
+  content: "";
+  position: absolute;
+  top: 16px;
+  bottom: 16%;
+  left: 50%;
+  width: 1px;
+  transform: translateX(-50%);
+  background: linear-gradient(180deg, rgba(255,255,255,0.4), rgba(255,255,255,0.05) 55%, transparent);
 }
 .bag-mark {
   width: 30px;
@@ -245,10 +265,30 @@ h3.subhead {
   padding-top: 0.6rem;
   width: 100%;
 }
-.bag-roast-light   { background: linear-gradient(165deg, #44617a 0%, #2d4357 100%); color: #f3ede2; }
-.bag-roast-medium  { background: linear-gradient(165deg, #e6dac1 0%, #d0bf9e 100%); color: #15110d; }
-.bag-roast-medium-dark { background: linear-gradient(165deg, #8f4e35 0%, #6c3625 100%); color: #f6efe2; }
-.bag-roast-dark    { background: linear-gradient(165deg, #30221a 0%, #1b130d 100%); color: #f3ede2; }
+.bag-roast-light {
+  background:
+    radial-gradient(120% 55% at 22% 4%, rgba(255,255,255,0.22), transparent 60%),
+    linear-gradient(165deg, #44617a 0%, #2d4357 100%);
+  color: #f3ede2;
+}
+.bag-roast-medium {
+  background:
+    radial-gradient(120% 55% at 22% 4%, rgba(255,255,255,0.35), transparent 60%),
+    linear-gradient(165deg, #e6dac1 0%, #d0bf9e 100%);
+  color: #15110d;
+}
+.bag-roast-medium-dark {
+  background:
+    radial-gradient(120% 55% at 22% 4%, rgba(255,255,255,0.2), transparent 60%),
+    linear-gradient(165deg, #8f4e35 0%, #6c3625 100%);
+  color: #f6efe2;
+}
+.bag-roast-dark {
+  background:
+    radial-gradient(120% 55% at 22% 4%, rgba(255,255,255,0.14), transparent 60%),
+    linear-gradient(165deg, #30221a 0%, #1b130d 100%);
+  color: #f3ede2;
+}
 
 /* ---- per-item catalog info blocks (mirrors bag-grid columns) ---- */
 .info-grid {
