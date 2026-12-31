@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Bean & Bolt Order Intake</title>
+<title>Beans & Co</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
@@ -11,16 +11,26 @@
 </head>
 <body>
 
-<header class="hero">
+<div class="hero">
+<header class="header-bar">
+  <a class="wordmark-small" href="index.html" aria-current="page">beans <span class="amp">&amp;</span> co</a>
   <nav class="site-nav">
-    <a href="catalog.html">Catalog</a>
-    <a href="samples.html">Samples</a>
+    <a class="nav-pill" href="catalog.html">Catalog</a>
+    <a class="nav-pill" href="samples.html">Samples</a>
+    <button type="button" class="burger" aria-label="Menu" aria-expanded="false" aria-controls="site-menu"><span></span><span></span><span></span></button>
+    <div id="site-menu" class="site-menu" hidden>
+      <a href="index.html" aria-current="page">Home</a>
+      <a href="index.html#order">New Order</a>
+      <a href="catalog.html">Catalog</a>
+      <a href="samples.html">Samples</a>
+    </div>
   </nav>
-  <div>
-    <p class="wordmark">bean <span class="amp">&amp;</span> bolt</p>
-    <p class="hero-caption">Order intake &mdash; Session 1 POC</p>
-  </div>
 </header>
+  <div class="hero-content">
+    <h1 class="wordmark">beans <span class="amp">&amp;</span> co</h1>
+    <a class="hero-button" href="#order">Start an order</a>
+  </div>
+</div>
 
 <main>
   <section id="order">
@@ -168,5 +178,6 @@
   applyPendingSample();
 </script>
 
+<script src="menu.js"></script>
 </body>
 </html>
