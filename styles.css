@@ -113,28 +113,6 @@ body {
   background: var(--ink);
   color: var(--bg);
 }
-.site-nav a.pill {
-  background: var(--ink);
-  color: var(--bg);
-}
-.site-nav a.pill:hover {
-  background: #000;
-}
-.site-nav .burger {
-  width: 22px;
-  height: 14px;
-  position: relative;
-  margin-left: 0.4rem;
-}
-.site-nav .burger span {
-  position: absolute;
-  left: 0; right: 0;
-  height: 2px;
-  background: var(--ink);
-}
-.site-nav .burger span:nth-child(1) { top: 0; }
-.site-nav .burger span:nth-child(2) { top: 6px; }
-.site-nav .burger span:nth-child(3) { top: 12px; }
 
 main {
   max-width: 1080px;
@@ -168,57 +146,41 @@ h2::after {
   height: 3px;
   background: var(--accent);
 }
-h3.subhead {
-  font-family: "Space Grotesk", sans-serif;
-  font-weight: 500;
-  font-size: 0.85rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--muted);
-  margin: 2.75rem 0 1.5rem;
-}
-
-/* ---- coffee bags ---- */
+/* ---- catalog: each bag with its details directly below ---- */
 .bag-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-  gap: 1.5rem;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 2.75rem 1.5rem;
 }
-.bag-tile {
+.bag-stage {
+  aspect-ratio: 4 / 5;
   display: flex;
   align-items: flex-end;
   justify-content: center;
 }
 .bag-photo {
-  width: 100%;
-  height: auto;
   display: block;
-  filter: drop-shadow(0 14px 16px rgba(21,17,13,0.22));
+  height: 100%;
+  max-width: 100%;
+  object-fit: contain;
+  object-position: bottom;
+  filter: drop-shadow(0 14px 16px rgba(0, 0, 0, 0.22));
 }
-
-/* ---- per-item catalog info blocks (mirrors bag-grid columns) ---- */
-.info-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-  gap: 1.5rem;
-}
+.bag-photo-small { height: 72%; }
 .info-item {
-  text-align: center;
+  margin-top: 1.5rem;
   padding-top: 1rem;
   border-top: 1px solid var(--border);
-}
-.info-label {
-  font-size: 0.65rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--muted);
-  margin-bottom: 0.25rem;
+  text-align: center;
 }
 .info-sku {
-  font-family: "Space Grotesk", sans-serif;
-  font-weight: 500;
-  font-size: 0.85rem;
-  margin-bottom: 0.7rem;
+  margin-top: 0.5rem;
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+@media (max-width: 720px) {
+  .bag-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.25rem 1rem; }
+  #catalog { padding-left: 1.25rem; padding-right: 1.25rem; }
 }
 .info-name {
   font-family: "Space Grotesk", sans-serif;
