@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Catalog — Beans & Co</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="header-bar">
+  <a class="wordmark-small" href="index.html">beans <span class="amp">&amp;</span> co</a>
+  <nav class="site-nav">
+    <a class="nav-pill" href="index.html#order">New Order</a>
+    <a class="nav-pill" href="catalog.html" aria-current="page">Catalog</a>
+    <a class="nav-pill" href="samples.html">Samples</a>
+    <button type="button" class="burger" aria-label="Menu" aria-expanded="false" aria-controls="site-menu"><span></span><span></span><span></span></button>
+    <div id="site-menu" class="site-menu" hidden>
+      <a href="index.html">Home</a>
+      <a href="index.html#order">New Order</a>
+      <a href="catalog.html" aria-current="page">Catalog</a>
+      <a href="samples.html">Samples</a>
+    </div>
+  </nav>
+</header>
+
+<main>
+  <section id="catalog">
+    <h2>Our Coffees</h2>
+    <div id="bags-container" class="loading">Loading coffees&hellip;</div>
+  </section>
+</main>
+
+<script>
+  // Roast sets the bag color, so this order groups the bags by color:
+  // cream, blue, light brown, dark brown.
+  const ROAST_ORDER = ['light', 'medium', 'medium-dark', 'dark'];
+
+  function roastRank(item) {
+    const rank = ROAST_ORDER.indexOf(item.roast);
+    return rank === -1 ? ROAST_ORDER.length : rank;
+  }
+
+  function escapeHtml(str) {
+    const div = document.createElement('div');
+    div.textContent = str;
+    return div.innerHTML;
+  }
+
+  function renderCatalog(items) {
+    const container = document.getElementById('bags-container');
+    const grid = document.createElement('div');
+    grid.className = 'bag-grid';
+
+    const sorted = [...items].sort((a, b) => roastRank(a) - roastRank(b));
+    sorted.forEach(item => {
+      const tile = document.createElement('div');
+      tile.className = 'bag-tile';
+      const sizeClass = item.bag === '250 g' ? ' bag-photo-small' : '';
+      const alt = `${item.name}, ${item.roast} roast, ${item.bag}`;
+      tile.innerHTML = `
+        <div class="bag-stage">
+          <img class="bag-photo${sizeClass}" src="images/bags/${encodeURIComponent(item.sku)}.png" alt="${escapeHtml(alt)}">
+        </div>
+        <div class="info-item">
+          <div class="info-name">${escapeHtml(item.name)}</div>
+          <div class="info-roast">${escapeHtml(item.roast)} roast</div>
+          <div class="info-weight">${escapeHtml(item.bag)}</div>
+          <div class="info-price">${escapeHtml(String(item.price))} ILS</div>
+          <div class="info-sku">SKU ${escapeHtml(item.sku)}</div>
+        </div>
+      `;
+      grid.appendChild(tile);
+    });
+
+    container.innerHTML = '';
+    container.className = '';
+    container.appendChild(grid);
+  }
+
+  async function loadCatalog() {
+    const bagsContainer = document.getElementById('bags-container');
+    try {
+      const res = await fetch('catalog.json');
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      const items = await res.json();
+      renderCatalog(items);
+    } catch (err) {
+      const msg = 'Could not load catalog.json (' + err.message + ')';
+      bagsContainer.textContent = msg;
+      bagsContainer.className = 'error';
+    }
+  }
+
+  loadCatalog();
+</script>
+
+<script src="menu.js"></script>
+</body>
+</html>
